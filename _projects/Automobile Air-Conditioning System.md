@@ -5,8 +5,8 @@ description: "Thermodynamic redesign and performance comparison of an automotive
 technologies:
   - Vapor-Compression Cycles
   - Refrigerant Property Tables
-image: 
-imagealt: 
+image: /assets/The cycle refrigerant.png
+imagealt: The cycle
 ---
 
 ## Project Overview
