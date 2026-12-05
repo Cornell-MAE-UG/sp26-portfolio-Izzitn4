@@ -11,7 +11,7 @@ imagealt:
 
 ## Project Overview
 
-This project is the thermodynamic redesign of a automobile air-conditioning system transitioning from **R-134a** to the low-GWP refrigerant **R-1234yf**. Using a steady-state vapor-compression refrigeration cycle ($1 \to 2 \to 3 \to 4 \to 1$). All calculations made on the refridgerant R-134a were done by the thermodynamics professors and all comparisons are using that data (which will be listed below).
+This project is the thermodynamic redesign of a automobile air-conditioning system transitioning from **R-134a** to the low-GWP refrigerant **R-1234yf**. Using a steady-state vapor-compression refrigeration cycle ($1 \to 2 \to 3 \to 4 \to 1$). All calculations made on the refridgerant R-134a were done by the thermodynamics professors and all comparisons are using that data (which will be listed below). All values for R-1234yf were sourced from the excel spreadsheet of Refrigerant Property Tables
 
 ---
 
@@ -186,9 +186,10 @@ All properties are obtained from the R-1234yf Saturated-Temperature Table:
    * **Result:** Evaporator pressure rises slightly by $$+0.105\text{ bar}$$ ($$+2.89\%$$) while condenser pressure drops by $$-0.166\text{ bar}$$ ($$-1.26\%$$), reducing the compressor pressure ratio by $$-4.03\%$$.
 
 8. **Hardware Redesign Justification (Compressor & Expansion Valve):**
-   Even though the evaporator temperature ($$5^\circ\text{C}$$), condenser temperature ($$50^\circ\text{C}$$), and cooling capacity ($$6.50\text{ kW}$$) remain identical, R-1234yf has a $$25.18\%$$ lower latent refrigeration effect per kilogram than R-134a ($$96.67\text{ kJ/kg}$$ vs. $$129.20\text{ kJ/kg}$$):
-   * **Compressor Redesign:** Because R-1234yf absorbs less heat per unit mass, the cycle requires $$+33.65\%$$ more mass flow and $$+14.61\%$$ more suction volumetric flow. An unmodified R-134a compressor running at the same rotational speed cannot induct enough vapor volume, starving the evaporator and reducing cooling capacity. Maintaining $$6.50\text{ kW}$$ requires a **larger-displacement compressor ($$+14.6\%$$)** or higher drive speed, along with higher shaft power capacity ($$+10.60\%$$).
-   * **Expansion-Valve Redesign:** The expansion valve meters refrigerant based on the pressure drop across the valve ($$\Delta P = P_{\text{cond}} - P_{\text{evap}}$$), fluid density, and downstream superheat. Under R-1234yf, the pressure drop across the valve shrinks slightly ($$\Delta P = 13.023 - 3.731 = 9.29\text{ bar}$$ vs. $$13.189 - 3.626 = 9.56\text{ bar}$$ for R-134a), while the required mass flow increases by $$+33.65\%$$ and the outlet flash-gas quality rises from $$x_4 = 0.329$$ to $$x_4 = 0.396$$. An unmodified R-134a orifice would restrict flow too heavily, so the **expansion valve orifice sizing and spring calibration** must be redesigned to pass the higher mass flow rate smoothly.
+   Even though we kept the evaporator temperature ($$5^\circ\text{C}$$), condenser temperature ($$50^\circ\text{C}$$), and cooling capacity ($$6.50\text{ kW}$$) the exact same, R-1234yf absorbs $$25.18\%$$ less heat per kilogram than R-134a ($$96.67\text{ kJ/kg}$$ vs. $$129.20\text{ kJ/kg}$$). Because of that, we can't just drop the new refrigerant into the old hardware:
+
+   * **Compressor Redesign:** Since R-1234yf carries away less heat per kilogram, the system has to push $$+33.65\%$$ more mass flow and $$+14.61\%$$ more vapor volume into the compressor. If we leave the original R-134a compressor running at the same speed, it simply won't pull in enough vapor volume, which starves the evaporator and drops our cooling output. To hold $$6.50\text{ kW}$$, we need a **larger-displacement compressor ($$+14.6\%$$)** or a higher drive speed, plus enough power capacity to handle the $$+10.60\%$$ jump in shaft work.
+   * **Expansion-Valve Redesign:** The expansion valve controls refrigerant flow using the pressure drop across the valve ($$\Delta P = P_{\text{cond}} - P_{\text{evap}}$$), fluid density, and downstream superheat. With R-1234yf, the pressure drop across the valve actually shrinks a bit ($$\Delta P = 13.023 - 3.731 = 9.29\text{ bar}$$ compared to $$13.189 - 3.626 = 9.56\text{ bar}$$ for R-134a), even though we need $$+33.65\%$$ more mass flow and end up with a higher flash-gas quality coming out ($$x_4 = 0.396$$ vs. $$0.329$$). The original R-134a orifice would choke the flow too much, so we have to **resize the valve orifice and recalibrate the spring** to let the extra mass flow through cleanly.
 ---
 
 ## Required Submission Summary
