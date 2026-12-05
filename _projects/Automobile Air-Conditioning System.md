@@ -189,7 +189,9 @@ All properties are obtained from the R-1234yf Saturated-Temperature Table:
    Even though we kept the evaporator temperature ($$5^\circ\text{C}$$), condenser temperature ($$50^\circ\text{C}$$), and cooling capacity ($$6.50\text{ kW}$$) the exact same, R-1234yf absorbs $$25.18\%$$ less heat per kilogram than R-134a ($$96.67\text{ kJ/kg}$$ vs. $$129.20\text{ kJ/kg}$$). Because each kilogram of the new refrigerant carries away less heat, the system has to circulate $$+33.65\%$$ more refrigerant by mass and $$+14.61\%$$ more gas by volume just to keep up with the same $$6.50\text{ kW}$$ cooling load. That means we can't just swap in the new refrigerant and expect the old hardware to work the same.
 
    For the compressor, keeping the original R-134a unit running at the same speed wouldn't move enough gas—it would come up $$14.61\%$$ short on volume, leaving the evaporator starved and dropping the cabin cooling. To fix that, we physically need either a **larger compressor** (about $$14.6\%$$ bigger displacement so it pulls in more gas per turn) or a **different pulley size** that spins the compressor faster, plus a setup that can handle the $$+10.60\%$$ increase in required compressor power ($$1.98\text{ kW}$$ vs. $$1.79\text{ kW}$$). For the expansion valve, the valve controls how much refrigerant enters the evaporator based on the pressure drop across it ($$\Delta P = P_{\text{cond}} - P_{\text{evap}}$$). With R-1234yf, that pressure drop actually gets a little smaller ($$9.29\text{ bar}$$ compared to $$9.56\text{ bar}$$ for R-134a), even though we need $$+33.65\%$$ more mass flowing through it and more of it flashes into vapor ($$x_4 = 0.396$$ vs. $$0.329$$). The old R-134a valve opening would be too narrow and choke the flow, so we physically need a **valve with a larger opening** (and an adjusted spring setting) to let that extra refrigerant pass through smoothly.
+
    
+
 ---
 
 ## Required Submission Summary
