@@ -227,6 +227,8 @@ All properties are obtained from the R-1234yf Saturated-Temperature Table:
 | **Cooling COP** | $3.63$ | $3.29$ | $-0.34$ ($-9.59\%$) |
 | **Condenser heat rejection ($\text{kW}$)** | $8.29$ | $8.48$ | $+0.19\text{ kW}$ ($+2.29\%$) |
 | **Compressor inlet volume flow ($\text{m}^3/\text{h}$)** | $10.19$ | $11.68$ | $+1.49\text{ m}^3/\text{h}$ ($+14.61\%$) |
+{: border="1" style="border-collapse: collapse; width: 100%;"}
+
 
 ### 5. Engineering Discussion
 
