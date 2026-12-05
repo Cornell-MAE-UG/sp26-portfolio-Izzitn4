@@ -204,13 +204,14 @@ All properties are obtained from the R-1234yf Saturated-Temperature Table:
 
 ### 2. R-1234yf Thermodynamic State Table
 
-| State | Description / Phase | $P$ (bar abs) | $T$ ($^\circ\text{C}$) | $h$ ($\text{kJ/kg}$) | Additional Properties |
+| State | Description / Phase | $$P$$ (bar abs) | $$T$$ ($$^\circ\text{C}$$) | $$h$$ ($$\text{kJ/kg}$$) | Additional Properties |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | Saturated vapor (compressor inlet) | $3.73$ | $5$ | $366.52$ | $s_1 = 1.5987\text{ kJ/(kg}\cdot\text{K)}$, $v_1 = 0.048235\text{ m}^3/\text{kg}$ |
-| **2s** | Isentropic outlet (two-phase dome) | $13.02$ | $50$ | $388.59$ | $s_{2s} = 1.5987\text{ kJ/(kg}\cdot\text{K)}$, $x_{2s} = 0.972$ |
-| **2** | Actual compressor outlet (superheated) | $13.02$ | $\sim 53.1$ | $395.94$ | — |
-| **3** | Saturated liquid (condenser outlet) | $13.02$ | $50$ | $269.85$ | — |
-| **4** | Expansion-valve outlet (two-phase) | $3.73$ | $5$ | $269.85$ | $x_4 = 0.396$ |
+| **1** | Saturated vapor (compressor inlet) | $$3.73$$ | $$5$$ | $$366.52$$ | $$s_1 = 1.5987\text{ kJ/(kg}\cdot\text{K)}$$, $$v_1 = 0.048235\text{ m}^3/\text{kg}$$ |
+| **2s** | Isentropic outlet (two-phase dome) | $$13.02$$ | $$50$$ | $$388.59$$ | $$s_{2s} = 1.5987\text{ kJ/(kg}\cdot\text{K)}$$, $$x_{2s} = 0.972$$ |
+| **2** | Actual compressor outlet (superheated) | $$13.02$$ | $$\sim 53.1$$ | $$395.94$$ | — |
+| **3** | Saturated liquid (condenser outlet) | $$13.02$$ | $$50$$ | $$269.85$$ | — |
+| **4** | Expansion-valve outlet (two-phase) | $$3.73$$ | $$5$$ | $$269.85$$ | $$x_4 = 0.396$$ |
+{: border="1" style="border-collapse: collapse; width: 100%;"}
 
 ### 3 & 4. Performance Summary & Baseline Comparison Table
 
