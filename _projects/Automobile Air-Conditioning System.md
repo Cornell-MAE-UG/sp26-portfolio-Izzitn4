@@ -194,7 +194,7 @@ All properties are obtained from the R-1234yf Saturated-Temperature Table:
 
 ---
 
-## Required Submission Summary
+## Summary
 
 ### 1. R-1234yf Pressure Summary
 
