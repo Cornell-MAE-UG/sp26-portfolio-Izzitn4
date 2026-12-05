@@ -5,19 +5,19 @@ description: "Thermodynamic redesign and performance comparison of an automotive
 technologies:
   - Vapor-Compression Cycles
   - Refrigerant Property Tables
-image: /assets/images/automobile-ac-cycle.svg
-imagealt: Vapor-compression cycle diagram showing the compressor, condenser, expansion valve, and evaporator.
+image: 
+imagealt: 
 ---
 
 ## Project Overview
 
-This project evaluates the thermodynamic redesign of a conventional automobile air-conditioning system transitioning from **R-134a** to the low-GWP refrigerant **R-1234yf**. Using a steady-state vapor-compression refrigeration cycle ($1 \to 2 \to 3 \to 4 \to 1$), the analysis holds the cooling capacity and saturation temperatures constant to isolate how the change in refrigerant properties impacts operating pressures, mass and volumetric flow rates, compressor power, coefficient of performance (COP), and hardware sizing.
+This project is the thermodynamic redesign of a automobile air-conditioning system transitioning from **R-134a** to the low-GWP refrigerant **R-1234yf**. Using a steady-state vapor-compression refrigeration cycle ($1 \to 2 \to 3 \to 4 \to 1$). All calculations made on the refridgerant R-134a were done by the thermodynamics professors and all comparisons are using that data (which will be listed below).
 
 ---
 
 ## System Constraints & Assumptions
 
-To isolate the thermodynamic effects of switching refrigerants, the following parameters and operating assumptions remain fixed for both R-134a and R-1234yf:
+To isolate the thermodynamic effects of switching refrigerants, these are the fixed constraints for both R-134a and R-1234yf:
 
 * **Evaporator Cooling Capacity ($\dot{Q}_e$):** $6.50\text{ kW}$
 * **Evaporator Saturation Temperature ($T_e$):** $5^\circ\text{C}$ (sets low-side pressure $P_1 = P_4$)
@@ -32,7 +32,7 @@ To isolate the thermodynamic effects of switching refrigerants, the following pa
 
 ## R-134a Baseline Values (Reference Benchmark)
 
-Before evaluating R-1234yf, the baseline performance of the original R-134a system under the same constraints establishes the benchmark for comparison:
+These are the values calculated for the original R-134a system before we make the swap:
 
 | Quantity | R-134a Baseline |
 | :--- | :--- |
@@ -123,15 +123,72 @@ All properties are obtained from the R-1234yf Saturated-Temperature Table:
 
 ## Part D: Conversion Evaluation
 
-1. **Mass Flow Rate Change:** Increases by **$+33.65\%$** (from $0.05031\text{ kg/s}$ to $0.06724\text{ kg/s}$) to offset R-1234yf's lower refrigeration effect per unit mass ($96.67\text{ kJ/kg}$ vs. $129.20\text{ kJ/kg}$).
-2. **Compressor Inlet Volumetric Flow Rate Change:** Increases by **$+14.61\%$** (from $10.19\text{ m}^3/\text{h}$ to $11.68\text{ m}^3/\text{h}$); the $+33.65\%$ rise in mass flow outweighs R-1234yf's lower suction specific volume ($0.048235\text{ m}^3/\text{kg}$ vs. $0.05625\text{ m}^3/\text{kg}$).
-3. **Required Compressor Displacement Change:** At constant speed and volumetric efficiency, the required displacement ratio is $\frac{V_{d,\text{yf}}}{V_{d,134\text{a}}} = \frac{\dot{V}_{1,\text{yf}}}{\dot{V}_{1,134\text{a}}} = 1.146$, requiring a **$+14.6\%$ larger compressor displacement**.
-4. **Compressor Power Change:** Increases by **$+0.19\text{ kW}$ ($+10.60\%$)**, from $1.79\text{ kW}$ to $1.98\text{ kW}$.
-5. **Cooling COP Change:** Decreases by **$-0.34$ ($-9.59\%$)**, from $3.63$ to $3.29$, due to higher shaft power for the same cooling output.
-6. **Condenser Heat-Rejection Change:** Increases by **$+0.19\text{ kW}$ ($+2.29\%$)**, from $8.29\text{ kW}$ to $8.48\text{ kW}$.
-7. **Operating Pressure Changes:** Evaporator pressure increases by **$+0.105\text{ bar}$ ($+2.89\%$)** and condenser pressure decreases by **$-0.166\text{ bar}$ ($-1.26\%$)**.
-8. **Hardware Redesign Justification:** Even at identical saturation temperatures and cooling duty, R-1234yf absorbs $25.2\%$ less heat per kilogram than R-134a. An unmodified R-134a compressor at fixed speed cannot pump the $+14.6\%$ higher vapor volume required, starving the evaporator unless compressor displacement (or drive speed) is increased. Similarly, the expansion valve must be resized and recalibrated to pass a $+33.65\%$ higher mass flow rate across a slightly smaller pressure differential ($\Delta P = 9.29\text{ bar}$ vs. $9.56\text{ bar}$) with a higher exit flash-gas quality ($0.396$ vs. $0.329$).
+1. **Change in Required Refrigerant Mass Flow Rate ($$\dot{m}$$):**
 
+   $$\%\Delta \dot{m} = \frac{\dot{m}_{\text{yf}} - \dot{m}_{134\text{a}}}{\dot{m}_{134\text{a}}} \times 100\% = \frac{0.06724 - 0.05031}{0.05031} \times 100\% = \frac{+0.01693}{0.05031} \times 100\% = +33.65\%$$
+
+   * **Result:** The required refrigerant mass flow rate **increases by $$+33.65\%$$** (from $$0.05031\text{ kg/s}$$ to $$0.06724\text{ kg/s}$$) because R-1234yf has a $$25.18\%$$ smaller refrigeration effect per unit mass ($$96.67\text{ kJ/kg}$$ vs. $$129.20\text{ kJ/kg}$$), requiring more mass per second to absorb the same $$6.50\text{ kW}$$ cooling load.
+
+2. **Change in Compressor Inlet Volumetric Flow Rate ($$\dot{V}_1$$):**
+
+   $$\%\Delta \dot{V}_1 = \frac{\dot{V}_{1,\text{yf}} - \dot{V}_{1,134\text{a}}}{\dot{V}_{1,134\text{a}}} \times 100\% = \frac{11.68 - 10.19}{10.19} \times 100\% = \frac{+1.49}{10.19} \times 100\% = +14.62\%$$
+
+   *(Note: Using unrounded values in $$\text{m}^3/\text{s}$$, $$\frac{0.0032433 - 0.0028299}{0.0028299} \times 100\% = +14.61\%$$.)*
+
+   * **Result:** The compressor inlet volumetric flow rate **increases by $$+14.61\%$$** (from $$10.19\text{ m}^3/\text{h}$$ to $$11.68\text{ m}^3/\text{h}$$, or $$0.002830\text{ m}^3/\text{s}$$ to $$0.003243\text{ m}^3/\text{s}$$); the $$+33.65\%$$ increase in mass flow outweighs R-1234yf's lower suction specific volume ($$0.048235\text{ m}^3/\text{kg}$$ vs. $$0.05625\text{ m}^3/\text{kg}$$).
+
+3. **Required Change in Compressor Displacement ($$V_d$$):**
+   With compressor speed ($$N$$) and volumetric efficiency ($$\eta_v$$) held constant ($$\dot{V}_1 = \eta_v V_d N$$), the ratio of required compressor displacements equals the ratio of inlet volumetric flow rates:
+
+   $$\frac{V_{d,\text{yf}}}{V_{d,134\text{a}}} = \frac{\dot{V}_{1,\text{yf}}}{\dot{V}_{1,134\text{a}}} = \frac{0.0032433\text{ m}^3/\text{s}}{0.0028299\text{ m}^3/\text{s}} = \frac{11.68\text{ m}^3/\text{h}}{10.19\text{ m}^3/\text{h}} = 1.146 \quad (1.15)$$
+
+   $$\%\Delta V_d = (1.1461 - 1) \times 100\% = +14.61\%$$
+
+   * **Result:** The compressor displacement must **increase by $$+14.6\%$$** (a displacement ratio of $$1.15$$) to induct the larger volume of R-1234yf vapor and maintain the $$6.50\text{ kW}$$ cooling capacity.
+
+4. **Change in Compressor Power ($$\dot{W}_c$$):**
+
+   $$\Delta \dot{W}_c = \dot{W}_{c,\text{yf}} - \dot{W}_{c,134\text{a}} = 1.98\text{ kW} - 1.79\text{ kW} = +0.19\text{ kW}$$
+
+   $$\%\Delta \dot{W}_c = \frac{1.9784 - 1.7888}{1.7888} \times 100\% = +10.60\% \quad \left(\text{or } \frac{1.98 - 1.79}{1.79} \times 100\% = +10.61\%\right)$$
+
+   * **Result:** Compressor shaft power **increases by $$+0.19\text{ kW}$$ ($$+10.60\%$$)**, rising from $$1.79\text{ kW}$$ to $$1.98\text{ kW}$$. Although R-1234yf requires less specific work per kilogram ($$29.42\text{ kJ/kg}$$ vs. $$35.56\text{ kJ/kg}$$), the $$+33.65\%$$ larger mass flow rate raises total power consumption.
+
+5. **Change in Cooling Coefficient of Performance ($$COP_R$$):**
+
+   $$\Delta COP_R = COP_{R,\text{yf}} - COP_{R,134\text{a}} = 3.29 - 3.63 = -0.34$$
+
+   $$\%\Delta COP_R = \frac{3.2855 - 3.6338}{3.6338} \times 100\% = -9.59\% \quad \left(\text{or } \frac{3.29 - 3.63}{3.63} \times 100\% = -9.37\%\right)$$
+
+   * **Result:** The cooling COP **decreases by $$-0.34$$ ($$-9.59\%$$)**, dropping from $$3.63$$ to $$3.29$$ because the compressor requires $$10.60\%$$ more power to deliver the same $$6.50\text{ kW}$$ cooling duty.
+
+6. **Change in Condenser Heat-Rejection Requirement ($$\dot{Q}_c$$):**
+
+   $$\Delta \dot{Q}_c = \dot{Q}_{c,\text{yf}} - \dot{Q}_{c,134\text{a}} = 8.48\text{ kW} - 8.29\text{ kW} = +0.19\text{ kW}$$
+
+   $$\%\Delta \dot{Q}_c = \frac{8.4784 - 8.2888}{8.2888} \times 100\% = +2.29\%$$
+
+   * **Result:** Condenser heat rejection **increases by $$+0.19\text{ kW}$$ ($$+2.29\%$$)**, rising from $$8.29\text{ kW}$$ to $$8.48\text{ kW}$$, matching the additional $$0.19\text{ kW}$$ of compressor work added to the cycle.
+
+7. **Changes in Operating Pressures ($$P_{\text{evap}}$$ and $$P_{\text{cond}}$$) and Pressure Ratio ($$r_p$$):**
+   * **Evaporator Pressure ($$P_1, P_4$$):**
+
+     $$\Delta P_{\text{evap}} = 3.73075 - 3.626 = +0.10475\text{ bar} \quad \left(\frac{+0.10475}{3.626} \times 100\% = +2.89\%\right)$$
+
+   * **Condenser Pressure ($$P_2, P_3$$):**
+
+     $$\Delta P_{\text{cond}} = 13.02300 - 13.189 = -0.16600\text{ bar} \quad \left(\frac{-0.16600}{13.189} \times 100\% = -1.26\%\right)$$
+
+   * **Compressor Pressure Ratio ($$r_p$$):**
+
+     $$\Delta r_p = 3.49 - 3.64 = -0.15 \quad \left(\frac{3.4907 - 3.6373}{3.6373} \times 100\% = -4.03\%\right)$$
+
+   * **Result:** Evaporator pressure rises slightly by $$+0.105\text{ bar}$$ ($$+2.89\%$$) while condenser pressure drops by $$-0.166\text{ bar}$$ ($$-1.26\%$$), reducing the compressor pressure ratio by $$-4.03\%$$.
+
+8. **Hardware Redesign Justification (Compressor & Expansion Valve):**
+   Even though the evaporator temperature ($$5^\circ\text{C}$$), condenser temperature ($$50^\circ\text{C}$$), and cooling capacity ($$6.50\text{ kW}$$) remain identical, R-1234yf has a $$25.18\%$$ lower latent refrigeration effect per kilogram than R-134a ($$96.67\text{ kJ/kg}$$ vs. $$129.20\text{ kJ/kg}$$):
+   * **Compressor Redesign:** Because R-1234yf absorbs less heat per unit mass, the cycle requires $$+33.65\%$$ more mass flow and $$+14.61\%$$ more suction volumetric flow. An unmodified R-134a compressor running at the same rotational speed cannot induct enough vapor volume, starving the evaporator and reducing cooling capacity. Maintaining $$6.50\text{ kW}$$ requires a **larger-displacement compressor ($$+14.6\%$$)** or higher drive speed, along with higher shaft power capacity ($$+10.60\%$$).
+   * **Expansion-Valve Redesign:** The expansion valve meters refrigerant based on the pressure drop across the valve ($$\Delta P = P_{\text{cond}} - P_{\text{evap}}$$), fluid density, and downstream superheat. Under R-1234yf, the pressure drop across the valve shrinks slightly ($$\Delta P = 13.023 - 3.731 = 9.29\text{ bar}$$ vs. $$13.189 - 3.626 = 9.56\text{ bar}$$ for R-134a), while the required mass flow increases by $$+33.65\%$$ and the outlet flash-gas quality rises from $$x_4 = 0.329$$ to $$x_4 = 0.396$$. An unmodified R-134a orifice would restrict flow too heavily, so the **expansion valve orifice sizing and spring calibration** must be redesigned to pass the higher mass flow rate smoothly.
 ---
 
 ## Required Submission Summary
